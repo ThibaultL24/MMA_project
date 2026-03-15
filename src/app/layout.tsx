@@ -1,6 +1,6 @@
 // src/app/layout.tsx
 import type { Metadata } from "next";
-import { Lato, Manrope, Anton } from "next/font/google";
+import { Lato, Manrope, Anton, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 
 const lato = Lato({
@@ -21,6 +21,12 @@ const anton = Anton({
   variable: "--font-anton",
 });
 
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-cinema",
+});
+
 export const metadata: Metadata = {
   title: "FMMAF — Fédération de MMA Français",
   description:
@@ -33,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${lato.variable} ${manrope.variable} ${anton.variable}`}>
+    <html lang="fr" className={`${lato.variable} ${manrope.variable} ${anton.variable} ${bebasNeue.variable}`}>
       <body className="font-body" suppressHydrationWarning>
         {children}
       </body>

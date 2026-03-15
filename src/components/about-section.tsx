@@ -26,15 +26,15 @@ export function AboutSection() {
   return (
     <section
       id="federation"
-      className="py-24 bg-fmmaf-bg-card/50 border-y border-zinc-800/50"
+      className="relative py-24 border-y border-white/[0.08] overflow-hidden bg-black/85"
       suppressHydrationWarning
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-outline text-center mb-4 uppercase">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
+        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-white text-center mb-4 uppercase" suppressHydrationWarning>
           La Fédération
         </h2>
-        <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-16" />
-        <p className="text-center text-zinc-400 max-w-2xl mx-auto mb-16">
+        <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-12 shadow-[0_0_24px_rgba(0,255,156,0.14)]" />
+        <p className="text-center text-fmmaf-text-soft text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-16">
           La FMMAF est l'organe interne de la Fédération Française de Boxe dédié au MMA.
           Découvrez le MMA, le projet FMMAF, nos actions et nos engagements : le MMA pour tous,
           MMA & Prévention, lutte contre le dopage.
@@ -43,21 +43,21 @@ export function AboutSection() {
           {PILLARS.map((item) => (
             <div
               key={item.title}
-              className="rounded-lg bg-fmmaf-bg-card border border-zinc-800 hover:border-fmmaf-accent/40 hover:shadow-lg hover:shadow-fmmaf-accent/5 transition-all duration-200 overflow-hidden"
+              className="group card-neon glass-panel rounded-da-md overflow-hidden"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
                   src={item.image}
                   alt=""
                   fill
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition-transform duration-[220ms]"
                   style={{ objectPosition: item.objectPosition }}
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
                 <div
                   className="absolute inset-0 pointer-events-none"
                   style={{
-                    background: "linear-gradient(to bottom, rgba(31,31,35,0.95) 0%, rgba(31,31,35,0.5) 20%, transparent 45%)",
+                    background: "linear-gradient(to bottom, transparent 40%, rgba(11,11,11,0.9) 100%)",
                   }}
                   aria-hidden
                 />
@@ -66,7 +66,8 @@ export function AboutSection() {
                 <h3 className="font-display text-xl font-bold tracking-wide text-fmmaf-accent mb-3 uppercase">
                   {item.title}
                 </h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">{item.desc}</p>
+                <span className="block w-12 h-0.5 bg-fmmaf-accent mb-4" />
+                <p className="text-fmmaf-text-soft text-base leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}

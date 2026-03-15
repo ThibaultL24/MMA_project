@@ -52,7 +52,7 @@ function PartnerLogo({ partner }: { partner: (typeof PARTNERS)[0] }) {
       href={partner.href}
       target={partner.href.startsWith("http") ? "_blank" : undefined}
       rel={partner.href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="flex items-center justify-center shrink-0 w-36 h-24 sm:w-40 sm:h-28 lg:w-44 lg:h-28 px-4 opacity-90 hover:opacity-100 transition-opacity duration-300"
+      className="flex items-center justify-center shrink-0 w-36 h-24 sm:w-40 sm:h-28 lg:w-44 lg:h-28 px-4 opacity-80 hover:opacity-100 hover:drop-shadow-[0_0_24px_rgba(0,255,156,0.14)] transition-all duration-[220ms]"
       title={partner.name}
     >
       {!imgError ? (
@@ -68,7 +68,7 @@ function PartnerLogo({ partner }: { partner: (typeof PARTNERS)[0] }) {
           />
         </div>
       ) : (
-        <span className="text-zinc-500 hover:text-fmmaf-accent text-sm font-medium text-center">
+        <span className="text-fmmaf-text-muted hover:text-fmmaf-accent text-sm font-medium text-center transition-colors">
           {partner.shortName}
         </span>
       )}
@@ -80,14 +80,14 @@ export function PartnersSection() {
   return (
     <section
       id="partenaires"
-      className="py-24 bg-fmmaf-bg-card/50 border-t border-zinc-800/50"
+      className="py-24 border-t border-white/[0.08] bg-fmmaf-bg"
       suppressHydrationWarning
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-outline text-center mb-4 uppercase">
+        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-white text-center mb-4 uppercase" suppressHydrationWarning>
           Nos partenaires
         </h2>
-        <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-16" />
+        <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-12 shadow-[0_0_24px_rgba(0,255,156,0.14)]" />
         <div className="flex items-center justify-center gap-8 sm:gap-10 lg:gap-12 overflow-x-auto sm:overflow-visible">
           {PARTNERS.map((partner) => (
             <PartnerLogo key={partner.name} partner={partner} />

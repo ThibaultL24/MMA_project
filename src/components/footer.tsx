@@ -1,4 +1,6 @@
 // src/components/footer.tsx
+"use client";
+
 const FOOTER_LINKS = [
   {
     title: "La Fédération",
@@ -34,12 +36,12 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#141417] text-zinc-500 border-t border-zinc-800/50" suppressHydrationWarning>
+    <footer className="relative z-10 bg-black text-fmmaf-text-soft border-t border-white/[0.08]" suppressHydrationWarning>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 mb-6 md:items-start">
           {FOOTER_LINKS.map((col) => (
             <div key={col.title} className="flex flex-col">
-              <h3 className="font-display font-bold text-zinc-300 tracking-wide mb-3 uppercase text-sm">
+              <h3 className="font-display font-bold text-white tracking-wide mb-3 uppercase text-sm">
                 {col.title}
               </h3>
               <ul className="space-y-1.5">
@@ -47,6 +49,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
+                      onClick={(e) => link.href === "#" && e.preventDefault()}
                       className="text-sm hover:text-fmmaf-accent transition-colors inline-block"
                     >
                       {link.label}
@@ -57,7 +60,7 @@ export function Footer() {
             </div>
           ))}
           <div className="flex flex-col">
-            <h3 className="font-display font-bold text-zinc-300 tracking-wide mb-3 uppercase text-sm">
+            <h3 className="font-display font-bold text-white tracking-wide mb-3 uppercase text-sm">
               Liens
             </h3>
             <ul className="space-y-2.5">
@@ -74,13 +77,13 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="pt-6 border-t border-zinc-800/50 text-center">
+        <div className="pt-6 border-t border-white/[0.08] text-center">
           <p className="text-sm">© 2025 French MMA Fédération</p>
           <div className="flex flex-wrap justify-center gap-6 mt-2">
-            <a href="#" className="text-sm hover:text-fmmaf-accent transition-colors">
+            <a href="#" onClick={(e) => e.preventDefault()} className="text-sm hover:text-fmmaf-accent transition-colors">
               Mentions légales
             </a>
-            <a href="#" className="text-sm hover:text-fmmaf-accent transition-colors">
+            <a href="#" onClick={(e) => e.preventDefault()} className="text-sm hover:text-fmmaf-accent transition-colors">
               Politique de confidentialité des données
             </a>
           </div>

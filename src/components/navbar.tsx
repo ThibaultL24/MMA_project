@@ -21,7 +21,7 @@ export function Navbar() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/95 backdrop-blur-sm border-b border-zinc-800/50"
+      className="fixed top-0 left-0 right-0 z-50 bg-black border-b border-white/[0.08]"
       role="banner"
       suppressHydrationWarning
     >
@@ -31,7 +31,8 @@ export function Navbar() {
             <a
               key={link.label}
               href={link.href}
-              className="px-4 py-1.5 text-sm text-zinc-400 border border-zinc-600 rounded-full hover:border-fmmaf-accent/50 hover:text-fmmaf-accent transition-colors"
+              onClick={(e) => link.href === "#" && e.preventDefault()}
+              className="px-4 py-1.5 text-sm text-fmmaf-text-soft border border-white/[0.16] rounded-full hover:border-fmmaf-accent hover:text-fmmaf-accent hover:shadow-[0_0_12px_rgba(0,255,156,0.28)] transition-all duration-[220ms]"
             >
               {link.label}
             </a>
@@ -53,21 +54,22 @@ export function Navbar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-zinc-400 hover:text-fmmaf-accent transition-colors text-sm font-medium tracking-wide uppercase"
+                className="text-fmmaf-text-soft hover:text-fmmaf-accent transition-colors duration-[220ms] text-sm font-medium tracking-wide uppercase"
               >
                 {link.label}
               </a>
             ))}
             <a
               href="#"
-              className="shrink-0 whitespace-nowrap text-sm font-bold text-fmmaf-bg bg-fmmaf-accent px-4 py-2 rounded hover:bg-fmmaf-accent-hover transition-colors"
+              onClick={(e) => e.preventDefault()}
+              className="btn-secondary shrink-0 whitespace-nowrap text-sm font-bold px-4 py-2 rounded-da-sm"
             >
               Mon espace
             </a>
           </div>
           <button
             type="button"
-            className="lg:hidden text-zinc-400 p-2 hover:text-fmmaf-accent transition-colors"
+            className="lg:hidden text-fmmaf-text-soft p-2 hover:text-fmmaf-accent transition-colors"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={isOpen}
@@ -82,7 +84,7 @@ export function Navbar() {
           </button>
         </div>
         {isOpen && (
-          <div className="lg:hidden py-4 border-t border-zinc-800/50">
+          <div className="lg:hidden py-4 border-t border-white/[0.08]">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
@@ -95,8 +97,8 @@ export function Navbar() {
             ))}
             <a
               href="#"
+              onClick={(e) => { e.preventDefault(); setIsOpen(false); }}
               className="block mt-2 py-3 text-fmmaf-accent font-bold"
-              onClick={() => setIsOpen(false)}
             >
               Mon espace
             </a>
