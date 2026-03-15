@@ -12,13 +12,15 @@ export default function HomePage() {
     <main className="relative min-h-screen" suppressHydrationWarning>
       {/* Octogone fixe — reste en arrière-plan au scroll */}
       <div
-        className="fixed inset-0 z-0 opacity-20 pointer-events-none"
+        className="fixed inset-0 z-0 pointer-events-none"
         style={{
           backgroundImage: "url('/octagon-outline.svg')",
           backgroundRepeat: "no-repeat",
           backgroundPosition: "center",
-          backgroundSize: "min(90vw, 800px)",
-          filter: "drop-shadow(0 0 24px rgba(0,255,156,0.14))",
+          backgroundSize: "min(78vw, 720px)",
+          backgroundPosition: "center center",
+          opacity: 0.4,
+          filter: "drop-shadow(0 0 32px rgba(0,255,156,0.35)) drop-shadow(0 0 64px rgba(0,255,156,0.15))",
         }}
         aria-hidden
       />

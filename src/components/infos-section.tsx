@@ -80,7 +80,7 @@ export function InfosSection() {
   return (
     <section
       id="infos-mma"
-      className="py-24 border-t border-white/[0.08] bg-fmmaf-bg"
+      className="py-24 border-t border-white/[0.08]"
       suppressHydrationWarning
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

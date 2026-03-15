@@ -26,7 +26,7 @@ export function AboutSection() {
   return (
     <section
       id="federation"
-      className="relative py-24 border-y border-white/[0.08] overflow-hidden bg-black/85"
+      className="relative py-24 border-t border-white/[0.08]"
       suppressHydrationWarning
     >
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" suppressHydrationWarning>

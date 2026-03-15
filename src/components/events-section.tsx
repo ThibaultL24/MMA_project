@@ -97,7 +97,7 @@ export function EventsSection() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
-    <section id="events" className="py-24 border-t border-fmmaf-accent/10 bg-fmmaf-bg" suppressHydrationWarning>
+    <section id="events" className="py-24 border-t border-white/[0.08]" suppressHydrationWarning>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-white text-center mb-4 uppercase" suppressHydrationWarning>
           Prochains événements

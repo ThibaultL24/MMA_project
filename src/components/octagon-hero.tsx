@@ -14,16 +14,16 @@ export function OctagonHero() {
         suppressHydrationWarning
         style={{
           background:
-            "linear-gradient(to bottom, rgba(11,11,11,0.7), transparent 30%, transparent 70%, rgba(11,11,11,0.9))",
+            "linear-gradient(to bottom, rgba(11,11,11,0.7), transparent 30%, transparent 100%)",
         }}
       />
       <div className="absolute inset-0 z-0">
         <Image
-          src="/hero-gants.png"
-          alt="Gants de MMA — l'intensité du combat"
+          src="/hero-belt.png"
+          alt="Champion MMA levant la ceinture — made in France"
           fill
           className="object-cover opacity-40"
-          style={{ objectPosition: "50% 15%" }}
+          style={{ objectPosition: "50% 0%" }}
           priority
           quality={90}
           sizes="100vw"
