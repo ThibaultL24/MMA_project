@@ -10,12 +10,13 @@ const config: Config = {
     extend: {
       colors: {
         fmmaf: {
-          bg: "#18181b",
-          "bg-card": "#1f1f23",
-          "bg-elevated": "#24242a",
-          accent: "#ef4135",
-          "accent-hover": "#ff5548",
-          red: "#ef4135",
+          bg: "#8a8a85",
+          "bg-card": "#e8e8e4",
+          "bg-elevated": "#f2f2ee",
+          accent: "#d4a017",
+          "accent-hover": "#b8860b",
+          text: "#0b0b0b",
+          "text-muted": "#4a4a48",
         },
       },
       fontFamily: {

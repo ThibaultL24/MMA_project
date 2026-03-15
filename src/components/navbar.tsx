@@ -21,7 +21,7 @@ export function Navbar() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/95 backdrop-blur-sm border-b border-zinc-800/50"
+      className="fixed top-0 left-0 right-0 z-50 bg-[#0b0b0b]/95 backdrop-blur-sm border-b border-zinc-800/50"
       role="banner"
       suppressHydrationWarning
     >
@@ -31,7 +31,7 @@ export function Navbar() {
             <a
               key={link.label}
               href={link.href}
-              className="px-4 py-1.5 text-sm text-zinc-400 border border-zinc-600 rounded-full hover:border-fmmaf-accent/50 hover:text-fmmaf-accent transition-colors"
+              className="px-4 py-1.5 text-sm text-zinc-400 border border-zinc-600 rounded-full hover:border-fmmaf-accent hover:text-fmmaf-accent transition-colors"
             >
               {link.label}
             </a>
@@ -60,7 +60,7 @@ export function Navbar() {
             ))}
             <a
               href="#"
-              className="shrink-0 whitespace-nowrap text-sm font-bold text-fmmaf-bg bg-fmmaf-accent px-4 py-2 rounded hover:bg-fmmaf-accent-hover transition-colors"
+              className="shrink-0 whitespace-nowrap text-sm font-bold text-[#0b0b0b] bg-fmmaf-accent px-4 py-2 rounded hover:bg-fmmaf-accent-hover transition-colors"
             >
               Mon espace
             </a>

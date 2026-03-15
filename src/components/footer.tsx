@@ -34,7 +34,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#141417] text-zinc-500 border-t border-zinc-800/50" suppressHydrationWarning>
+    <footer className="bg-[#0b0b0b] text-zinc-500 border-t border-zinc-800/50" suppressHydrationWarning>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 mb-6 md:items-start">
           {FOOTER_LINKS.map((col) => (

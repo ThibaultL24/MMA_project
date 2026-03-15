@@ -50,7 +50,7 @@ const EVENTS = [
 
 function EventDetail() {
   return (
-    <div className="mt-6 pt-6 border-t border-zinc-700/50 space-y-4 text-zinc-400 text-sm leading-relaxed">
+    <div className="mt-6 pt-6 border-t border-zinc-300 space-y-4 text-zinc-900 text-sm leading-relaxed">
       <h4 className="font-display text-fmmaf-accent text-base font-bold tracking-wide uppercase">
         Détails
       </h4>
@@ -63,7 +63,7 @@ function EventDetail() {
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in
         reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
       </p>
-      <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 text-zinc-500">
+      <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 text-zinc-900">
         <span>📅 Date : Lorem ipsum dolor sit amet</span>
         <span>📍 Lieu : Lorem ipsum, 12345</span>
       </div>
@@ -84,7 +84,7 @@ function EventDetail() {
       </p>
       <a
         href="#"
-        className="inline-block mt-4 px-6 py-2 bg-fmmaf-accent text-fmmaf-bg font-bold text-sm uppercase rounded hover:bg-fmmaf-accent-hover transition-colors"
+        className="inline-block mt-4 px-6 py-2 bg-fmmaf-accent text-white font-bold text-sm uppercase rounded hover:bg-fmmaf-accent-hover transition-colors"
       >
         Inscription →
       </a>
@@ -98,11 +98,11 @@ export function EventsSection() {
   return (
     <section id="events" className="py-24 bg-[var(--color-bg)]" suppressHydrationWarning>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-outline text-center mb-4 uppercase">
+        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-zinc-900 text-center mb-4 uppercase">
           Prochains événements
         </h2>
         <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-16" />
-        <p className="text-center text-zinc-400 mb-12">
+        <p className="text-center text-zinc-900 mb-12">
           Passage de grades, MMA League, tournois — consultez le calendrier fédéral.
         </p>
         <div className="space-y-4">
@@ -111,7 +111,7 @@ export function EventsSection() {
             return (
               <div
                 key={event.id}
-                className="bg-fmmaf-bg-elevated border-l-4 border-fmmaf-accent rounded-r-lg overflow-hidden transition-colors hover:bg-zinc-800/50"
+                className="bg-white border-l-4 border-fmmaf-accent rounded-r-lg overflow-hidden transition-colors hover:bg-zinc-50 border border-zinc-200"
               >
                 <button
                   type="button"
@@ -122,10 +122,10 @@ export function EventsSection() {
                     {event.date}
                   </span>
                   <div className="flex-1">
-                    <h3 className="font-display text-lg font-bold text-zinc-200">
+                    <h3 className="font-display text-lg font-bold text-zinc-900">
                       {event.title}
                     </h3>
-                    <p className="text-zinc-500 text-sm mt-1">{event.location}</p>
+                    <p className="text-zinc-900 text-sm mt-1">{event.location}</p>
                   </div>
                   <span className="flex items-center gap-2 shrink-0 text-sm font-bold text-fmmaf-accent">
                     {isExpanded ? "Masquer" : "Détails"}

@@ -1,6 +1,8 @@
 // src/components/octagon-hero.tsx
 import Image from "next/image";
 
+const HERO_IMAGE = "/hero-gants.png";
+
 export function OctagonHero() {
   return (
     <section
@@ -14,15 +16,15 @@ export function OctagonHero() {
         suppressHydrationWarning
         style={{
           background:
-            "linear-gradient(to bottom, rgba(24,24,27,0.65), transparent 30%, transparent 70%, rgba(24,24,27,0.65))",
+            "linear-gradient(to bottom, rgba(0,0,0,0.5), transparent 25%, transparent 70%, rgba(138,138,133,0.85))",
         }}
       />
       <div className="absolute inset-0 z-0">
         <Image
-          src="/octagon-hero.png"
-          alt="Octogone de MMA illuminé par des projecteurs dans l'obscurité"
+          src={HERO_IMAGE}
+          alt="Deux poings en gants MMA — l'intensité du combat"
           fill
-          className="object-cover brightness-[0.7]"
+          className="object-cover object-[50%_30%] brightness-[0.85]"
           priority
           quality={90}
           sizes="100vw"
@@ -34,13 +36,13 @@ export function OctagonHero() {
             Rejoignez le MMA
           </span>
           <span className="block text-6xl sm:text-7xl lg:text-9xl">
-            <span className="text-[#0055a4] text-outline-colored">made</span>
-            <span className="text-white mx-3 sm:mx-5 text-outline-colored">in</span>
-            <span className="text-[#ef4135] text-outline-colored">France</span>
+            <span className="text-white mx-3 sm:mx-5 text-outline-colored">made</span>
+            <span className="text-fmmaf-accent mx-3 sm:mx-5 text-outline-colored">in</span>
+            <span className="text-white mx-3 sm:mx-5 text-outline-colored">France</span>
           </span>
         </h1>
         <p className="mt-8 font-hero text-white text-xl sm:text-2xl font-semibold tracking-wide max-w-2xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-          FMMAF — Le MMA en France. UFC France Paris
+          FMMAF — Le MMA en France
         </p>
       </div>
     </section>

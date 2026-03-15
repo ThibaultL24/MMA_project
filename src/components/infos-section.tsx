@@ -48,9 +48,9 @@ function ArticleCard({
       href={article.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block bg-fmmaf-bg-card border border-zinc-800 rounded-lg overflow-hidden hover:border-fmmaf-accent/50 hover:shadow-lg hover:shadow-fmmaf-accent/5 transition-all duration-200"
+      className="group block bg-white border border-zinc-200 rounded-lg overflow-hidden hover:border-fmmaf-accent/60 hover:shadow-lg hover:shadow-fmmaf-accent/10 transition-all duration-200"
     >
-      <div className="relative aspect-video w-full bg-zinc-800">
+      <div className="relative aspect-video w-full bg-zinc-200">
         <Image
           src={imgSrc}
           alt=""
@@ -62,10 +62,10 @@ function ArticleCard({
         />
       </div>
       <div className="p-5">
-        <h3 className="font-display text-base font-bold text-zinc-200 mb-2 line-clamp-2">
+        <h3 className="font-display text-base font-bold text-zinc-900 mb-2 line-clamp-2">
           {article.title}
         </h3>
-        <p className="text-zinc-500 text-sm leading-relaxed line-clamp-3">
+        <p className="text-zinc-900 text-sm leading-relaxed line-clamp-3">
           {article.excerpt}
         </p>
         <span className="inline-block mt-4 text-sm font-bold text-fmmaf-accent group-hover:text-fmmaf-accent-hover transition-colors">
@@ -80,15 +80,15 @@ export function InfosSection() {
   return (
     <section
       id="infos-mma"
-      className="py-24 bg-[var(--color-bg)] border-t border-zinc-800/50"
+      className="py-24 bg-[var(--color-bg)] border-t border-zinc-300/80"
       suppressHydrationWarning
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-outline text-center mb-4 uppercase">
+        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-zinc-900 text-center mb-4 uppercase">
           Toutes les infos du MMA
         </h2>
         <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-8" />
-        <p className="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">
+        <p className="text-center text-zinc-900 mb-16 max-w-2xl mx-auto">
           Actualités, événements et résultats — suivez l'actualité du MMA avec ActuMMA.
         </p>
         <div className="grid md:grid-cols-3 gap-6">

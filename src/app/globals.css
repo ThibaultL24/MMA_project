@@ -5,14 +5,15 @@
 
 @layer base {
   :root {
-    --color-bg: #18181b;
-    --color-bg-card: #1f1f23;
-    --color-bg-elevated: #24242a;
-    --color-light: #ffffff;
-    --color-accent: #ef4135;
-    --color-accent-hover: #ff5548;
-    --color-muted: #888888;
-    --color-red: #ef4135;
+    /* Design v2: noir, jaune, fond gris béton */
+    --color-bg: #8a8a85;
+    --color-bg-card: #e8e8e4;
+    --color-bg-elevated: #f2f2ee;
+    --color-text: #0b0b0b;
+    --color-text-muted: #4a4a48;
+    --color-accent: #d4a017;
+    --color-accent-hover: #b8860b;
+    --color-muted: #6b6b68;
     --spacing-default: 16px;
   }
 }
@@ -24,7 +25,8 @@ html {
 body {
   @apply antialiased;
   background-color: var(--color-bg);
-  color: var(--color-light);
+  color: var(--color-text);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
 }
 
 @layer utilities {
@@ -45,7 +47,7 @@ body {
       1px 1px 0 #000;
   }
   .glow-accent {
-    filter: drop-shadow(0 0 20px rgba(239, 65, 53, 0.4));
+    filter: drop-shadow(0 0 20px rgba(212, 160, 23, 0.4));
   }
   @media (min-width: 1024px) {
     .nav-logo-desktop {

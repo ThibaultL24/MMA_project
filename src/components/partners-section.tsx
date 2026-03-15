@@ -68,7 +68,7 @@ function PartnerLogo({ partner }: { partner: (typeof PARTNERS)[0] }) {
           />
         </div>
       ) : (
-        <span className="text-zinc-500 hover:text-fmmaf-accent text-sm font-medium text-center">
+        <span className="text-zinc-900 hover:text-fmmaf-accent text-sm font-medium text-center">
           {partner.shortName}
         </span>
       )}
@@ -80,11 +80,11 @@ export function PartnersSection() {
   return (
     <section
       id="partenaires"
-      className="py-24 bg-fmmaf-bg-card/50 border-t border-zinc-800/50"
+      className="py-24 bg-fmmaf-bg-card/80 border-t border-zinc-300/80"
       suppressHydrationWarning
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-outline text-center mb-4 uppercase">
+        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-zinc-900 text-center mb-4 uppercase">
           Nos partenaires
         </h2>
         <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-16" />

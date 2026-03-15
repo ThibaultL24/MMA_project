@@ -26,15 +26,15 @@ export function AboutSection() {
   return (
     <section
       id="federation"
-      className="py-24 bg-fmmaf-bg-card/50 border-y border-zinc-800/50"
+      className="py-24 bg-fmmaf-bg-card/80 border-y border-zinc-300/80"
       suppressHydrationWarning
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-outline text-center mb-4 uppercase">
+        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-zinc-900 text-center mb-4 uppercase">
           La Fédération
         </h2>
         <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-16" />
-        <p className="text-center text-zinc-400 max-w-2xl mx-auto mb-16">
+        <p className="text-center text-zinc-900 max-w-2xl mx-auto mb-16">
           La FMMAF est l'organe interne de la Fédération Française de Boxe dédié au MMA.
           Découvrez le MMA, le projet FMMAF, nos actions et nos engagements : le MMA pour tous,
           MMA & Prévention, lutte contre le dopage.
@@ -43,7 +43,7 @@ export function AboutSection() {
           {PILLARS.map((item) => (
             <div
               key={item.title}
-              className="rounded-lg bg-fmmaf-bg-card border border-zinc-800 hover:border-fmmaf-accent/40 hover:shadow-lg hover:shadow-fmmaf-accent/5 transition-all duration-200 overflow-hidden"
+              className="rounded-lg bg-white border border-zinc-200 hover:border-fmmaf-accent/60 hover:shadow-lg hover:shadow-fmmaf-accent/10 transition-all duration-200 overflow-hidden"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
@@ -57,7 +57,7 @@ export function AboutSection() {
                 <div
                   className="absolute inset-0 pointer-events-none"
                   style={{
-                    background: "linear-gradient(to bottom, rgba(31,31,35,0.95) 0%, rgba(31,31,35,0.5) 20%, transparent 45%)",
+                    background: "linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 30%, transparent 60%)",
                   }}
                   aria-hidden
                 />
@@ -66,7 +66,7 @@ export function AboutSection() {
                 <h3 className="font-display text-xl font-bold tracking-wide text-fmmaf-accent mb-3 uppercase">
                   {item.title}
                 </h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">{item.desc}</p>
+                <p className="text-zinc-900 text-sm leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}
