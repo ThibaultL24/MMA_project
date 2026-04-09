@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import type { DesignId } from "@/lib/design-constants";
 
 const TOP_LINKS = [
   { href: "#", label: "Espace licencié" },
@@ -16,7 +17,191 @@ const NAV_LINKS = [
   { href: "#infos-mma", label: "Infos MMA" },
 ];
 
-export function Navbar() {
+function NavbarMain() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <nav
+      className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/95 backdrop-blur-sm border-b border-zinc-800/50"
+      role="banner"
+      suppressHydrationWarning
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+        <div className="hidden lg:flex justify-end gap-3 py-2" suppressHydrationWarning>
+          {TOP_LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="px-4 py-1.5 text-sm text-zinc-400 border border-zinc-600 rounded-full hover:border-fmmaf-accent/50 hover:text-fmmaf-accent transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <div className="flex items-center justify-between gap-4 md:gap-6 lg:gap-8 min-h-16 sm:min-h-20 py-3 md:py-0">
+          <a href="#hero" className="nav-logo-desktop flex items-center shrink-0 -mt-1 sm:-mt-2 -ml-8 sm:-ml-12 md:-ml-20 lg:-ml-28" aria-label="FMMAF Accueil">
+            <Image
+              src="/fmmaf-logo.png"
+              alt="FMMAF - Fédération de MMA Français"
+              width={240}
+              height={144}
+              className="object-contain object-center max-h-12 sm:max-h-16 lg:max-h-20 w-auto saturate-100"
+              unoptimized
+            />
+          </a>
+          <div className="hidden lg:flex items-center justify-end gap-6 xl:gap-8 shrink-0">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-zinc-400 hover:text-fmmaf-accent transition-colors text-sm font-medium tracking-wide uppercase"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#"
+              className="shrink-0 whitespace-nowrap text-sm font-bold text-fmmaf-bg bg-fmmaf-accent px-4 py-2 rounded hover:bg-fmmaf-accent-hover transition-colors"
+            >
+              Mon espace
+            </a>
+          </div>
+          <button
+            type="button"
+            className="lg:hidden text-zinc-400 p-2 hover:text-fmmaf-accent transition-colors"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isOpen}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {isOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
+        {isOpen && (
+          <div className="lg:hidden py-4 border-t border-zinc-800/50">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="block py-3 text-zinc-400 hover:text-fmmaf-accent transition-colors text-sm font-medium tracking-wide uppercase"
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#"
+              className="block mt-2 py-3 text-fmmaf-accent font-bold"
+              onClick={() => setIsOpen(false)}
+            >
+              Mon espace
+            </a>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}
+
+function NavbarV2() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <nav
+      className="fixed top-0 left-0 right-0 z-50 bg-[#0b0b0b]/95 backdrop-blur-sm border-b border-zinc-800/50"
+      role="banner"
+      suppressHydrationWarning
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+        <div className="hidden lg:flex justify-end gap-3 py-2" suppressHydrationWarning>
+          {TOP_LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={(e) => link.href === "#" && e.preventDefault()}
+              className="rounded-full border border-zinc-600 px-4 py-1.5 text-sm text-zinc-400 transition-colors hover:border-fmmaf-accent/50 hover:text-fmmaf-accent"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <div className="flex items-center justify-between gap-4 md:gap-6 lg:gap-8 min-h-16 sm:min-h-20 py-3 md:py-0">
+          <a href="#hero" className="nav-logo-desktop flex items-center shrink-0 -mt-1 sm:-mt-2 -ml-8 sm:-ml-12 md:-ml-20 lg:-ml-28" aria-label="FMMAF Accueil">
+            <Image
+              src="/fmmaf-logo.png"
+              alt="FMMAF - Fédération de MMA Français"
+              width={240}
+              height={144}
+              className="object-contain object-center max-h-12 sm:max-h-16 lg:max-h-20 w-auto saturate-100"
+              unoptimized
+            />
+          </a>
+          <div className="hidden lg:flex items-center justify-end gap-6 xl:gap-8 shrink-0">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="rounded-full border-2 border-transparent px-2 py-1 text-sm font-medium uppercase tracking-wide text-zinc-400 transition-colors hover:border-fmmaf-accent/40 hover:text-fmmaf-accent"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              className="shrink-0 whitespace-nowrap rounded px-4 py-2 text-sm font-bold text-[#0b0b0b] transition-colors bg-fmmaf-accent hover:bg-fmmaf-accent-hover"
+            >
+              Mon espace
+            </a>
+          </div>
+          <button
+            type="button"
+            className="lg:hidden text-zinc-400 p-2 hover:text-fmmaf-accent transition-colors"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isOpen}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {isOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
+        {isOpen && (
+          <div className="lg:hidden py-4 border-t border-zinc-800/50">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="mx-1 block rounded-lg border-2 border-transparent py-3 text-sm font-medium uppercase tracking-wide text-zinc-400 transition-colors hover:border-fmmaf-accent/30 hover:text-fmmaf-accent"
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#"
+              onClick={(e) => { e.preventDefault(); setIsOpen(false); }}
+              className="mx-1 mt-2 inline-block rounded px-4 py-2 font-bold text-[#0b0b0b] bg-fmmaf-accent hover:bg-fmmaf-accent-hover transition-colors"
+            >
+              Mon espace
+            </a>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}
+
+function NavbarV3() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -32,7 +217,7 @@ export function Navbar() {
               key={link.label}
               href={link.href}
               onClick={(e) => link.href === "#" && e.preventDefault()}
-              className="px-4 py-1.5 text-sm text-fmmaf-text-soft border border-white/[0.16] rounded-full hover:border-fmmaf-accent hover:text-fmmaf-accent hover:shadow-[0_0_12px_rgba(0,255,156,0.28)] transition-all duration-[220ms]"
+              className="px-4 py-1.5 text-sm text-fmmaf-text-soft border border-white/[0.16] rounded-full hover:border-fmmaf-accent hover:text-fmmaf-accent shadow-fmmaf-accent-nav transition-all duration-[220ms]"
             >
               {link.label}
             </a>
@@ -107,4 +292,14 @@ export function Navbar() {
       </div>
     </nav>
   );
+}
+
+interface NavbarProps {
+  design: DesignId;
+}
+
+export function Navbar({ design }: NavbarProps) {
+  if (design === "main") return <NavbarMain />;
+  if (design === "v2") return <NavbarV2 />;
+  return <NavbarV3 />;
 }

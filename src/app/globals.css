@@ -1,35 +1,88 @@
-/* src/app/globals.css — Neo-Fight UI design tokens */
+/* src/app/globals.css — tokens par maquette (data-design sur <html>) */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --bg: #0b0b0b;
-    --bg-soft: #111111;
-    --surface: #161616;
-    --surface-glass: rgba(255, 255, 255, 0.04);
+  html[data-design="main"] {
+    --color-bg: #18181b;
+    --fmmaf-bg: #18181b;
+    --fmmaf-bg-soft: #111111;
+    --fmmaf-bg-card: #1f1f23;
+    --fmmaf-bg-elevated: #24242a;
+    --fmmaf-surface: #161616;
+    --fmmaf-text-primary: #ffffff;
+    --fmmaf-text-soft: #a1a1aa;
+    --fmmaf-text-muted: #71717a;
+    --fmmaf-accent: #ef4135;
+    --fmmaf-accent-hover: #ff5548;
+    --fmmaf-accent-soft: #ff6b5f;
+    --fmmaf-accent-muted: #ef4135;
+    --fmmaf-on-accent: #18181b;
+    --fmmaf-surface-glass: rgba(255, 255, 255, 0.04);
+    --fmmaf-border: rgba(255, 255, 255, 0.08);
+    --fmmaf-border-strong: rgba(255, 255, 255, 0.16);
+    --fmmaf-accent-glow: rgba(239, 65, 53, 0.35);
+    --fmmaf-accent-glow-sm: rgba(239, 65, 53, 0.22);
+    --fmmaf-shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --fmmaf-radius-sm: 12px;
+    --fmmaf-radius-md: 18px;
+    --fmmaf-radius-lg: 24px;
+    --fmmaf-transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-    --text: #ffffff;
-    --text-soft: #cfcfcf;
-    --text-muted: #8a8a8a;
+  html[data-design="v2"] {
+    --color-bg: #8a8a85;
+    --fmmaf-bg: #8a8a85;
+    --fmmaf-bg-soft: #e0e0dc;
+    --fmmaf-bg-card: #e8e8e4;
+    --fmmaf-bg-elevated: #f2f2ee;
+    --fmmaf-surface: #e8e8e4;
+    --fmmaf-text-primary: #0b0b0b;
+    --fmmaf-text-soft: #4a4a48;
+    --fmmaf-text-muted: #6b6b68;
+    --fmmaf-accent: #d4a017;
+    --fmmaf-accent-hover: #b8860b;
+    --fmmaf-accent-soft: #e6c040;
+    --fmmaf-accent-muted: #b8860b;
+    --fmmaf-on-accent: #0b0b0b;
+    --fmmaf-surface-glass: rgba(255, 255, 255, 0.65);
+    --fmmaf-border: rgba(0, 0, 0, 0.1);
+    --fmmaf-border-strong: rgba(0, 0, 0, 0.18);
+    --fmmaf-accent-glow: rgba(212, 160, 23, 0.35);
+    --fmmaf-accent-glow-sm: rgba(212, 160, 23, 0.22);
+    --fmmaf-shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.12);
+    --fmmaf-radius-sm: 12px;
+    --fmmaf-radius-md: 18px;
+    --fmmaf-radius-lg: 24px;
+    --fmmaf-transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-    --accent: #00ff9c;
-    --accent-soft: #6dffbf;
-    --accent-border: rgba(0, 255, 156, 0.22);
-    --accent-glow: rgba(0, 255, 156, 0.28);
-
-    --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.16);
-
-    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
-    --shadow-glow: 0 0 24px rgba(0, 255, 156, 0.14);
-
-    --radius-sm: 12px;
-    --radius-md: 18px;
-    --radius-lg: 24px;
-
-    --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  html[data-design="v3"] {
+    --color-bg: #0b0b0b;
+    --fmmaf-bg: #0b0b0b;
+    --fmmaf-bg-soft: #111111;
+    --fmmaf-bg-card: #111111;
+    --fmmaf-bg-elevated: #161616;
+    --fmmaf-surface: #161616;
+    --fmmaf-text-primary: #ffffff;
+    --fmmaf-text-soft: #cfcfcf;
+    --fmmaf-text-muted: #8a8a8a;
+    --fmmaf-accent: #00ff9c;
+    --fmmaf-accent-hover: #00e68a;
+    --fmmaf-accent-soft: #6dffbf;
+    --fmmaf-accent-muted: #6dffbf;
+    --fmmaf-on-accent: #0b0b0b;
+    --fmmaf-surface-glass: rgba(255, 255, 255, 0.04);
+    --fmmaf-border: rgba(255, 255, 255, 0.08);
+    --fmmaf-border-strong: rgba(255, 255, 255, 0.16);
+    --fmmaf-accent-glow: rgba(0, 255, 156, 0.28);
+    --fmmaf-accent-glow-sm: rgba(0, 255, 156, 0.18);
+    --fmmaf-shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --fmmaf-radius-sm: 12px;
+    --fmmaf-radius-md: 18px;
+    --fmmaf-radius-lg: 24px;
+    --fmmaf-transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
@@ -37,79 +90,99 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
+html[data-design="main"] body {
   @apply antialiased relative;
-  background-color: var(--bg);
-  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 255, 156, 0.02) 0%, transparent 50%);
+  background-color: var(--fmmaf-bg);
+  color: var(--fmmaf-text-primary);
   min-height: 100vh;
-  color: var(--text);
   line-height: 1.6;
+}
+
+html[data-design="v2"] body {
+  @apply antialiased relative;
+  background-color: var(--fmmaf-bg);
+  color: var(--fmmaf-text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+html[data-design="v3"] body {
+  @apply antialiased relative;
+  background-color: var(--fmmaf-bg);
+  min-height: 100vh;
+  color: var(--fmmaf-text-primary);
+  line-height: 1.6;
+  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 255, 156, 0.02) 0%, transparent 50%);
 }
 
 .prose-readable {
   max-width: 65ch;
 }
 
-/* Glassmorphism contrôlé — plaque sombre premium */
 .glass-panel {
-  background: var(--surface-glass);
+  background: var(--fmmaf-surface-glass);
   backdrop-filter: blur(8px);
-  border: 1px solid var(--border);
-  transition: var(--transition);
+  border: 1px solid var(--fmmaf-border);
+  transition: var(--fmmaf-transition);
 }
 
-/* Cartes — contour précis, ombre douce, lift discret */
 .card-neon {
-  background: var(--surface-glass);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  background: var(--fmmaf-surface-glass);
+  border: 1px solid var(--fmmaf-border);
+  box-shadow: var(--fmmaf-shadow-soft);
+  transition: transform var(--fmmaf-transition), box-shadow var(--fmmaf-transition), border-color var(--fmmaf-transition);
 }
 .card-neon:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-soft), var(--shadow-glow);
-  border-color: var(--accent-border);
+  box-shadow: var(--fmmaf-shadow-soft), 0 0 24px var(--fmmaf-accent-glow);
+  border-color: color-mix(in srgb, var(--fmmaf-accent) 22%, transparent);
 }
 
-/* Bouton principal — fond néon, texte noir */
 .btn-primary {
-  background: var(--accent);
-  color: var(--bg);
+  background: var(--fmmaf-accent);
+  color: var(--fmmaf-on-accent);
   font-weight: 700;
-  transition: box-shadow var(--transition), transform var(--transition);
+  transition: box-shadow var(--fmmaf-transition), transform var(--fmmaf-transition);
 }
 .btn-primary:hover {
-  box-shadow: 0 0 20px var(--accent-glow);
+  box-shadow: 0 0 20px var(--fmmaf-accent-glow);
   transform: translateY(-1px);
 }
 
-/* Bouton secondaire — outline néon */
 .btn-secondary {
   background: transparent;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  transition: box-shadow var(--transition), background var(--transition);
+  border: 1px solid var(--fmmaf-accent);
+  color: var(--fmmaf-accent);
+  transition: box-shadow var(--fmmaf-transition), background var(--fmmaf-transition);
 }
 .btn-secondary:hover {
-  background: rgba(0, 255, 156, 0.08);
-  box-shadow: 0 0 12px var(--accent-glow);
+  background: color-mix(in srgb, var(--fmmaf-accent) 8%, transparent);
+  box-shadow: 0 0 12px var(--fmmaf-accent-glow-sm);
 }
 
-/* Bouton tertiaire — minimal */
 .btn-tertiary {
-  color: var(--text-soft);
-  transition: color var(--transition);
+  color: var(--fmmaf-text-soft);
+  transition: color var(--fmmaf-transition);
 }
 .btn-tertiary:hover {
-  color: var(--accent);
+  color: var(--fmmaf-accent);
 }
 
-/* Glow texte discret */
 .text-glow {
-  text-shadow: 0 0 12px var(--accent-glow);
+  text-shadow: 0 0 12px var(--fmmaf-accent-glow);
 }
 
 @layer utilities {
+  .shadow-fmmaf-accent-line {
+    box-shadow: 0 0 24px var(--fmmaf-accent-glow);
+  }
+  .shadow-fmmaf-accent-nav {
+    box-shadow: 0 0 12px var(--fmmaf-accent-glow-sm);
+  }
+  .drop-fmmaf-partner {
+    filter: drop-shadow(0 0 24px var(--fmmaf-accent-glow));
+  }
   .text-outline {
     color: white;
     text-shadow:
@@ -127,11 +200,79 @@ body {
       1px 1px 0 #000;
   }
   .glow-accent {
-    filter: drop-shadow(0 0 16px var(--accent-glow));
+    filter: drop-shadow(0 0 16px var(--fmmaf-accent-glow));
   }
   @media (min-width: 1024px) {
     .nav-logo-desktop {
       margin-top: -2.5rem !important;
     }
+  }
+}
+
+/* Apparition au scroll (même principe que luxopuncture — reveal + IntersectionObserver) */
+.reveal {
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+
+.reveal--fade-up {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal--fade-up.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal--fade {
+  opacity: 0;
+}
+
+.reveal--fade.reveal--visible {
+  opacity: 1;
+}
+
+.reveal--slide-left {
+  opacity: 0;
+  transform: translateX(36px);
+}
+
+.reveal--slide-left.reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal--slide-right {
+  opacity: 0;
+  transform: translateX(-36px);
+}
+
+.reveal--slide-right.reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal--scale {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.reveal--scale.reveal--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal--fade-up,
+  .reveal--fade,
+  .reveal--slide-left,
+  .reveal--slide-right,
+  .reveal--scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
