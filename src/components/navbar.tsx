@@ -5,12 +5,12 @@ import { useState } from "react";
 import Image from "next/image";
 import type { DesignId } from "@/lib/design-constants";
 
-/** Logo : pas de marge négative sur mobile (sinon débordement / rognage sur iPhone) ; resserre à partir de md */
+/** Logo : marges négatives latérales seulement xl+ (évite le rognage iPad 1024–1279px) */
 const logoLinkClass =
-  "nav-logo-desktop flex min-w-0 flex-1 items-center justify-start md:max-w-none md:flex-none md:shrink-0 -mt-1 sm:-mt-2 ml-0 md:-ml-12 lg:-ml-20 xl:-ml-28";
+  "nav-logo-desktop flex min-w-0 flex-1 items-center justify-start md:max-w-none md:flex-none md:shrink-0 -mt-1 sm:-mt-2 ml-0 xl:-ml-14 2xl:-ml-24";
 
 const logoImgClass =
-  "object-contain object-left max-h-10 w-auto max-w-full sm:max-h-12 md:max-h-16 lg:max-h-20";
+  "object-contain object-left max-h-10 w-auto max-w-full sm:max-h-12 md:max-h-14 lg:max-h-[3.75rem] xl:max-h-20";
 
 const mobileMenuBtnClass =
   "lg:hidden shrink-0 flex h-11 w-11 items-center justify-center rounded-md p-0";
@@ -32,7 +32,7 @@ function NavbarMain() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm border-b border-zinc-800/50"
+      className="fixed top-0 left-0 right-0 z-50 overflow-visible bg-[var(--color-bg)]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm border-b border-zinc-800/50"
       role="banner"
       suppressHydrationWarning
     >
@@ -48,7 +48,7 @@ function NavbarMain() {
             </a>
           ))}
         </div>
-        <div className="flex min-h-[3.5rem] items-center justify-between gap-2 sm:min-h-20 sm:gap-4 md:gap-6 lg:gap-8 py-2 sm:py-3 md:py-0">
+        <div className="flex min-h-[3.5rem] items-center justify-between gap-2 overflow-visible sm:min-h-20 sm:gap-4 md:gap-6 lg:min-h-[4.25rem] lg:gap-8 lg:py-1 xl:min-h-20 xl:py-0 py-2 sm:py-3 md:py-0">
           <a href="#hero" className={logoLinkClass} aria-label="FMMAF Accueil">
             <Image
               src="/fmmaf-logo.png"
@@ -123,7 +123,7 @@ function NavbarV2() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-[#0b0b0b]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm border-b border-zinc-800/50"
+      className="fixed top-0 left-0 right-0 z-50 overflow-visible bg-[#0b0b0b]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm border-b border-zinc-800/50"
       role="banner"
       suppressHydrationWarning
     >
@@ -140,7 +140,7 @@ function NavbarV2() {
             </a>
           ))}
         </div>
-        <div className="flex min-h-[3.5rem] items-center justify-between gap-2 sm:min-h-20 sm:gap-4 md:gap-6 lg:gap-8 py-2 sm:py-3 md:py-0">
+        <div className="flex min-h-[3.5rem] items-center justify-between gap-2 overflow-visible sm:min-h-20 sm:gap-4 md:gap-6 lg:min-h-[4.25rem] lg:gap-8 lg:py-1 xl:min-h-20 xl:py-0 py-2 sm:py-3 md:py-0">
           <a href="#hero" className={logoLinkClass} aria-label="FMMAF Accueil">
             <Image
               src="/fmmaf-logo.png"
@@ -216,7 +216,7 @@ function NavbarV3() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-black pt-[env(safe-area-inset-top)] border-b border-white/[0.08]"
+      className="fixed top-0 left-0 right-0 z-50 overflow-visible bg-black pt-[env(safe-area-inset-top)] border-b border-white/[0.08]"
       role="banner"
       suppressHydrationWarning
     >
@@ -233,7 +233,7 @@ function NavbarV3() {
             </a>
           ))}
         </div>
-        <div className="flex min-h-[3.5rem] items-center justify-between gap-2 sm:min-h-20 sm:gap-4 md:gap-6 lg:gap-8 py-2 sm:py-3 md:py-0">
+        <div className="flex min-h-[3.5rem] items-center justify-between gap-2 overflow-visible sm:min-h-20 sm:gap-4 md:gap-6 lg:min-h-[4.25rem] lg:gap-8 lg:py-1 xl:min-h-20 xl:py-0 py-2 sm:py-3 md:py-0">
           <a href="#hero" className={logoLinkClass} aria-label="FMMAF Accueil">
             <Image
               src="/fmmaf-logo.png"

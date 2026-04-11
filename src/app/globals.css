@@ -213,7 +213,8 @@ html[data-design="v3"] body {
   .glow-accent {
     filter: drop-shadow(0 0 16px var(--fmmaf-accent-glow));
   }
-  @media (min-width: 1024px) {
+  /* Effet « grand logo » uniquement sur large écran — évite le rognage sur iPad (1024–1279px) */
+  @media (min-width: 1280px) {
     .nav-logo-desktop {
       margin-top: -2.5rem !important;
     }
