@@ -88,6 +88,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  min-width: 0;
 }
 
 html[data-design="main"] body {
@@ -174,6 +180,11 @@ html[data-design="v3"] body {
 }
 
 @layer utilities {
+  /** Gouttières horizontales + encoches iPhone (évite le texte sous l’îlot / bords) */
+  .px-safe-page {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
   .shadow-fmmaf-accent-line {
     box-shadow: 0 0 24px var(--fmmaf-accent-glow);
   }

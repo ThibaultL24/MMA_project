@@ -189,7 +189,7 @@ function EventsMain() {
 
   return (
     <section id="events" className="py-24 bg-[var(--color-bg)]" suppressHydrationWarning>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-outline text-center mb-4 uppercase">
           Prochains événements
         </h2>
@@ -208,13 +208,13 @@ function EventsMain() {
                 <button
                   type="button"
                   onClick={() => setExpandedId(isExpanded ? null : event.id)}
-                  className="w-full flex flex-col sm:flex-row sm:items-center gap-4 p-5 text-left"
+                  className="w-full min-w-0 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-4 sm:p-5 text-left"
                 >
-                  <span className="font-display text-fmmaf-accent text-xl font-bold tracking-wide shrink-0 min-w-[7rem]">
+                  <span className="font-display text-fmmaf-accent text-lg sm:text-xl font-bold tracking-wide shrink-0 sm:min-w-[6.5rem]">
                     {event.date}
                   </span>
-                  <div className="flex-1">
-                    <h3 className="font-display text-lg font-bold text-zinc-200">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-zinc-200 break-words">
                       {event.title}
                     </h3>
                     <p className="text-zinc-500 text-sm mt-1">{event.location}</p>
@@ -255,7 +255,7 @@ function EventsV2() {
 
   return (
     <section id="events" className="py-24 bg-[var(--color-bg)]" suppressHydrationWarning>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-zinc-900 text-center mb-4 uppercase">
           Prochains événements
         </h2>
@@ -274,13 +274,13 @@ function EventsV2() {
                 <button
                   type="button"
                   onClick={() => setExpandedId(isExpanded ? null : event.id)}
-                  className="w-full flex flex-col sm:flex-row sm:items-center gap-4 p-5 text-left"
+                  className="w-full min-w-0 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-4 sm:p-5 text-left"
                 >
-                  <span className="font-display text-fmmaf-accent text-xl font-bold tracking-wide shrink-0 min-w-[7rem]">
+                  <span className="font-display text-fmmaf-accent text-lg sm:text-xl font-bold tracking-wide shrink-0 sm:min-w-[6.5rem]">
                     {event.date}
                   </span>
-                  <div className="flex-1">
-                    <h3 className="font-display text-lg font-bold text-zinc-900">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-zinc-900 break-words">
                       {event.title}
                     </h3>
                     <p className="text-zinc-900 text-sm mt-1">{event.location}</p>
@@ -321,7 +321,7 @@ function EventsV3() {
 
   return (
     <section id="events" className="py-24 border-t border-white/[0.08]" suppressHydrationWarning>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-white text-center mb-4 uppercase" suppressHydrationWarning>
           Prochains événements
         </h2>
@@ -340,13 +340,13 @@ function EventsV3() {
                 <button
                   type="button"
                   onClick={() => setExpandedId(isExpanded ? null : event.id)}
-                  className="w-full flex flex-col sm:flex-row sm:items-center gap-4 p-5 text-left"
+                  className="w-full min-w-0 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-4 sm:p-5 text-left"
                 >
-                  <span className="font-display text-fmmaf-accent text-xl font-bold tracking-wide shrink-0 min-w-[7rem]">
+                  <span className="font-display text-fmmaf-accent text-lg sm:text-xl font-bold tracking-wide shrink-0 sm:min-w-[6.5rem]">
                     {event.date}
                   </span>
-                  <div className="flex-1">
-                    <h3 className="font-display text-lg font-bold text-white">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-white break-words">
                       {event.title}
                     </h3>
                     <p className="text-fmmaf-text-muted text-sm mt-1">{event.location}</p>

@@ -32,7 +32,7 @@ export function RevealOnScroll({
   return (
     <div
       ref={ref}
-      className={[variantClass[variant], isVisible ? "reveal--visible" : "", className]
+      className={[variantClass[variant], isVisible ? "reveal--visible" : "", "min-w-0", className]
         .filter(Boolean)
         .join(" ")}
     >

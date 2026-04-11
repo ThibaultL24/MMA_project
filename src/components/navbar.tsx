@@ -5,6 +5,16 @@ import { useState } from "react";
 import Image from "next/image";
 import type { DesignId } from "@/lib/design-constants";
 
+/** Logo : pas de marge négative sur mobile (sinon débordement / rognage sur iPhone) ; resserre à partir de md */
+const logoLinkClass =
+  "nav-logo-desktop flex min-w-0 flex-1 items-center justify-start md:max-w-none md:flex-none md:shrink-0 -mt-1 sm:-mt-2 ml-0 md:-ml-12 lg:-ml-20 xl:-ml-28";
+
+const logoImgClass =
+  "object-contain object-left max-h-10 w-auto max-w-full sm:max-h-12 md:max-h-16 lg:max-h-20";
+
+const mobileMenuBtnClass =
+  "lg:hidden shrink-0 flex h-11 w-11 items-center justify-center rounded-md p-0";
+
 const TOP_LINKS = [
   { href: "#", label: "Espace licencié" },
   { href: "#", label: "Espace clubs" },
@@ -22,11 +32,11 @@ function NavbarMain() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/95 backdrop-blur-sm border-b border-zinc-800/50"
+      className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm border-b border-zinc-800/50"
       role="banner"
       suppressHydrationWarning
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+      <div className="max-w-7xl mx-auto pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] min-[400px]:px-4 sm:px-6 md:px-8 lg:px-10">
         <div className="hidden lg:flex justify-end gap-3 py-2" suppressHydrationWarning>
           {TOP_LINKS.map((link) => (
             <a
@@ -38,14 +48,14 @@ function NavbarMain() {
             </a>
           ))}
         </div>
-        <div className="flex items-center justify-between gap-4 md:gap-6 lg:gap-8 min-h-16 sm:min-h-20 py-3 md:py-0">
-          <a href="#hero" className="nav-logo-desktop flex items-center shrink-0 -mt-1 sm:-mt-2 -ml-8 sm:-ml-12 md:-ml-20 lg:-ml-28" aria-label="FMMAF Accueil">
+        <div className="flex min-h-[3.5rem] items-center justify-between gap-2 sm:min-h-20 sm:gap-4 md:gap-6 lg:gap-8 py-2 sm:py-3 md:py-0">
+          <a href="#hero" className={logoLinkClass} aria-label="FMMAF Accueil">
             <Image
               src="/fmmaf-logo.png"
               alt="FMMAF - Fédération de MMA Français"
               width={240}
               height={144}
-              className="object-contain object-center max-h-12 sm:max-h-16 lg:max-h-20 w-auto saturate-100"
+              className={`${logoImgClass} saturate-100`}
               unoptimized
             />
           </a>
@@ -68,12 +78,12 @@ function NavbarMain() {
           </div>
           <button
             type="button"
-            className="lg:hidden text-zinc-400 p-2 hover:text-fmmaf-accent transition-colors"
+            className={`${mobileMenuBtnClass} text-zinc-400 hover:text-fmmaf-accent transition-colors`}
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={isOpen}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
               {isOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               ) : (
@@ -113,11 +123,11 @@ function NavbarV2() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-[#0b0b0b]/95 backdrop-blur-sm border-b border-zinc-800/50"
+      className="fixed top-0 left-0 right-0 z-50 bg-[#0b0b0b]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm border-b border-zinc-800/50"
       role="banner"
       suppressHydrationWarning
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+      <div className="max-w-7xl mx-auto pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] min-[400px]:px-4 sm:px-6 md:px-8 lg:px-10">
         <div className="hidden lg:flex justify-end gap-3 py-2" suppressHydrationWarning>
           {TOP_LINKS.map((link) => (
             <a
@@ -130,14 +140,14 @@ function NavbarV2() {
             </a>
           ))}
         </div>
-        <div className="flex items-center justify-between gap-4 md:gap-6 lg:gap-8 min-h-16 sm:min-h-20 py-3 md:py-0">
-          <a href="#hero" className="nav-logo-desktop flex items-center shrink-0 -mt-1 sm:-mt-2 -ml-8 sm:-ml-12 md:-ml-20 lg:-ml-28" aria-label="FMMAF Accueil">
+        <div className="flex min-h-[3.5rem] items-center justify-between gap-2 sm:min-h-20 sm:gap-4 md:gap-6 lg:gap-8 py-2 sm:py-3 md:py-0">
+          <a href="#hero" className={logoLinkClass} aria-label="FMMAF Accueil">
             <Image
               src="/fmmaf-logo.png"
               alt="FMMAF - Fédération de MMA Français"
               width={240}
               height={144}
-              className="object-contain object-center max-h-12 sm:max-h-16 lg:max-h-20 w-auto saturate-100"
+              className={`${logoImgClass} saturate-100`}
               unoptimized
             />
           </a>
@@ -161,12 +171,12 @@ function NavbarV2() {
           </div>
           <button
             type="button"
-            className="lg:hidden text-zinc-400 p-2 hover:text-fmmaf-accent transition-colors"
+            className={`${mobileMenuBtnClass} text-zinc-400 hover:text-fmmaf-accent transition-colors`}
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={isOpen}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
               {isOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               ) : (
@@ -206,11 +216,11 @@ function NavbarV3() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-black border-b border-white/[0.08]"
+      className="fixed top-0 left-0 right-0 z-50 bg-black pt-[env(safe-area-inset-top)] border-b border-white/[0.08]"
       role="banner"
       suppressHydrationWarning
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+      <div className="max-w-7xl mx-auto pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] min-[400px]:px-4 sm:px-6 md:px-8 lg:px-10">
         <div className="hidden lg:flex justify-end gap-3 py-2" suppressHydrationWarning>
           {TOP_LINKS.map((link) => (
             <a
@@ -223,14 +233,14 @@ function NavbarV3() {
             </a>
           ))}
         </div>
-        <div className="flex items-center justify-between gap-4 md:gap-6 lg:gap-8 min-h-16 sm:min-h-20 py-3 md:py-0">
-          <a href="#hero" className="nav-logo-desktop flex items-center shrink-0 -mt-1 sm:-mt-2 -ml-8 sm:-ml-12 md:-ml-20 lg:-ml-28" aria-label="FMMAF Accueil">
+        <div className="flex min-h-[3.5rem] items-center justify-between gap-2 sm:min-h-20 sm:gap-4 md:gap-6 lg:gap-8 py-2 sm:py-3 md:py-0">
+          <a href="#hero" className={logoLinkClass} aria-label="FMMAF Accueil">
             <Image
               src="/fmmaf-logo.png"
               alt="FMMAF - Fédération de MMA Français"
               width={240}
               height={144}
-              className="object-contain object-center max-h-12 sm:max-h-16 lg:max-h-20 w-auto saturate-100"
+              className={`${logoImgClass} saturate-100`}
               unoptimized
             />
           </a>
@@ -254,12 +264,12 @@ function NavbarV3() {
           </div>
           <button
             type="button"
-            className="lg:hidden text-fmmaf-text-soft p-2 hover:text-fmmaf-accent transition-colors"
+            className={`${mobileMenuBtnClass} text-fmmaf-text-soft hover:text-fmmaf-accent transition-colors`}
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={isOpen}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
               {isOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               ) : (

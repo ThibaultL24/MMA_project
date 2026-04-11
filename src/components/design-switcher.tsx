@@ -27,7 +27,7 @@ export function DesignSwitcher({ current }: DesignSwitcherProps) {
 
   return (
     <div
-      className="fixed bottom-4 right-4 z-[100] max-w-[calc(100vw-2rem)]"
+      className="fixed z-[100] bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-4 w-auto max-w-md mx-auto sm:left-auto sm:right-6 sm:mx-0 sm:max-w-sm"
       role="region"
       aria-label="Choix de la maquette"
     >

@@ -148,12 +148,12 @@ function PartnersMain() {
       className="py-24 bg-fmmaf-bg-card/50 border-t border-zinc-800/50"
       suppressHydrationWarning
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-outline text-center mb-4 uppercase">
           Nos partenaires
         </h2>
         <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-16 shadow-fmmaf-accent-line" />
-        <div className="flex items-center justify-center gap-8 sm:gap-10 lg:gap-12 overflow-x-auto sm:overflow-visible">
+        <div className="flex min-w-0 items-center justify-start sm:justify-center gap-6 sm:gap-10 lg:gap-12 overflow-x-auto overscroll-x-contain touch-pan-x sm:overflow-visible pb-1 -mx-1 px-1 sm:mx-0 sm:px-0">
           {PARTNERS.map((partner) => (
             <PartnerLogoMain key={partner.name} partner={partner} />
           ))}
@@ -170,12 +170,12 @@ function PartnersV2() {
       className="py-24 bg-fmmaf-bg-card/80 border-t border-zinc-300/80"
       suppressHydrationWarning
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-zinc-900 text-center mb-4 uppercase">
           Nos partenaires
         </h2>
         <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-16 shadow-fmmaf-accent-line" />
-        <div className="flex items-center justify-center gap-8 sm:gap-10 lg:gap-12 overflow-x-auto sm:overflow-visible">
+        <div className="flex min-w-0 items-center justify-start sm:justify-center gap-6 sm:gap-10 lg:gap-12 overflow-x-auto overscroll-x-contain touch-pan-x sm:overflow-visible pb-1 -mx-1 px-1 sm:mx-0 sm:px-0">
           {PARTNERS.map((partner) => (
             <PartnerLogoV2 key={partner.name} partner={partner} />
           ))}
@@ -192,12 +192,12 @@ function PartnersV3() {
       className="py-24 border-t border-white/[0.08]"
       suppressHydrationWarning
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-white text-center mb-4 uppercase" suppressHydrationWarning>
           Nos partenaires
         </h2>
         <div className="w-24 h-1 bg-fmmaf-accent mx-auto mb-12 shadow-fmmaf-accent-line" />
-        <div className="flex items-center justify-center gap-8 sm:gap-10 lg:gap-12 overflow-x-auto sm:overflow-visible">
+        <div className="flex min-w-0 items-center justify-start sm:justify-center gap-6 sm:gap-10 lg:gap-12 overflow-x-auto overscroll-x-contain touch-pan-x sm:overflow-visible pb-1 -mx-1 px-1 sm:mx-0 sm:px-0">
           {PARTNERS.map((partner) => (
             <PartnerLogoV3 key={partner.name} partner={partner} />
           ))}

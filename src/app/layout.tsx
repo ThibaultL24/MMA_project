@@ -1,5 +1,5 @@
 // src/app/layout.tsx
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Lato, Manrope, Anton, Bebas_Neue, Oswald } from "next/font/google";
 import { getDesign } from "@/lib/design";
 import { DesignSwitcher } from "@/components/design-switcher";
@@ -39,6 +39,12 @@ export const metadata: Metadata = {
   title: "FMMAF — Fédération de MMA Français",
   description:
     "Rejoignez le MMA made in France. Se licencier, affilier son club, se former. La FMMAF, le MMA en France.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({

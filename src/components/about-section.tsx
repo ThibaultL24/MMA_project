@@ -30,7 +30,7 @@ function AboutMain() {
       className="py-24 bg-fmmaf-bg-card/50 border-y border-zinc-800/50"
       suppressHydrationWarning
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-outline text-center mb-4 uppercase">
           La Fédération
         </h2>
@@ -84,7 +84,7 @@ function AboutV2() {
       className="py-24 bg-fmmaf-bg-card/80 border-y border-zinc-300/80"
       suppressHydrationWarning
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-zinc-900 text-center mb-4 uppercase">
           La Fédération
         </h2>
@@ -138,7 +138,7 @@ function AboutV3() {
       className="relative py-24 border-t border-white/[0.08]"
       suppressHydrationWarning
     >
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
+      <div className="relative max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8" suppressHydrationWarning>
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.06em] text-white text-center mb-4 uppercase" suppressHydrationWarning>
           La Fédération
         </h2>

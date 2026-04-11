@@ -20,7 +20,7 @@ export default async function HomePage() {
   const design = await getDesign();
 
   return (
-    <main className="relative min-h-screen" suppressHydrationWarning>
+    <main className="relative min-h-screen w-full min-w-0 overflow-x-clip" suppressHydrationWarning>
       {design === "v3" && (
         <div
           className="fixed inset-0 z-0 pointer-events-none"

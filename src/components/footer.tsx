@@ -61,7 +61,7 @@ export function Footer({ design }: FooterProps) {
 
   return (
     <footer className={shell} suppressHydrationWarning>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-6xl mx-auto px-safe-page sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 mb-6 md:items-start">
           {FOOTER_LINKS.map((col) => (
             <div key={col.title} className="flex flex-col">
@@ -103,11 +103,11 @@ export function Footer({ design }: FooterProps) {
         </div>
         <div className={`pt-6 border-t ${bottomBorder} text-center`}>
           <p className="text-sm">© 2025 French MMA Fédération</p>
-          <div className="flex flex-wrap justify-center gap-6 mt-2">
-            <a href="#" onClick={(e) => e.preventDefault()} className={linkHover}>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-2 max-w-full">
+            <a href="#" onClick={(e) => e.preventDefault()} className={`${linkHover} max-w-[min(100%,20rem)] text-center break-words`}>
               Mentions légales
             </a>
-            <a href="#" onClick={(e) => e.preventDefault()} className={linkHover}>
+            <a href="#" onClick={(e) => e.preventDefault()} className={`${linkHover} max-w-[min(100%,22rem)] text-center break-words`}>
               Politique de confidentialité des données
             </a>
           </div>
